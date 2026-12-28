@@ -82,11 +82,12 @@ body{
   background:none;border:1.5px solid var(--gold-2);border-radius:999px;padding:5px 18px;cursor:pointer}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .cal-weekdays{margin-top:8px;text-align:center;font-weight:700;color:var(--muted);font-size:.85rem}
-.cal-weekdays .sun{color:var(--red)}
+.cal-weekdays .weekend{color:var(--red)}
 .day{border:1px solid #eee0c4;border-radius:12px;background:#fff;padding:5px 2px 4px;text-align:center;
   cursor:pointer;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
 .day .dnum{font-weight:800;font-size:1.02rem;line-height:1.1}
-.day.sun .dnum{color:var(--red)}
+.day.weekend{background:#fbeae8;border-color:#f0cfc9}
+.day.weekend .dnum{color:var(--red)}
 .day .dmy{font-size:.68rem;color:var(--muted);line-height:1.25}
 .day .dmy.full{color:var(--gold);font-weight:800}
 .day.today{background:var(--maroon);border-color:var(--maroon);color:#fdf3dd}
@@ -96,8 +97,9 @@ body{
 .dot{width:6px;height:6px;border-radius:50%;display:inline-block}
 .dot-fest{background:var(--gold-2)} .dot-hol{background:#d64550}
 .dot-sab{background:transparent;border:1.6px solid var(--green);width:5px;height:5px}
-.legend{display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:.85rem;color:var(--muted)}
+.legend{display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:.85rem;color:var(--muted)}
 .legend .dot{margin-right:5px;vertical-align:middle}
+.legend .swatch-weekend{display:inline-block;width:14px;height:10px;border-radius:3px;background:#fbeae8;border:1px solid #e5a9a0;margin-right:5px;vertical-align:middle}
 .cal-detail{margin-top:10px;border-top:1px solid #f0e2c6;padding-top:10px;overflow:hidden}
 .cal-detail .cd-my{font-weight:800;font-size:1.08rem;color:var(--maroon)}
 .cal-detail .cd-en{color:var(--muted)}
@@ -143,6 +145,10 @@ body{
 .row-name{font-weight:700}
 .row-sub{color:var(--muted);font-size:.9rem;line-height:1.5}
 .row.next-row{background:#fdf3dd;border-radius:12px;padding-left:8px;padding-right:8px}
+.weekend-summary{position:sticky;top:0;z-index:1;background:#fbeae8;border:1px solid #f0cfc9;
+  border-radius:14px;padding:11px 14px;margin-bottom:4px}
+.weekend-summary .row-name{color:var(--red)}
+.row-date span.weekend-wd{color:var(--red);font-weight:700}
 .month-head{font-weight:800;color:var(--maroon);padding:14px 2px 2px;font-size:1.02rem}
 .empty{color:var(--muted);text-align:center;padding:28px 10px}
 /* ---------- converter ---------- */
