@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Myanmar Calendar logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7a1a2c"/>
+      <stop offset="1" stop-color="#4a0d1a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2cd72"/>
+      <stop offset="1" stop-color="#c9962e"/>
+    </linearGradient>
+  </defs>
+  <!-- badge -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="none" stroke="url(#gold)" stroke-width="10"/>
+  <!-- stars -->
+  <g fill="#f2cd72">
+    <circle cx="92" cy="96" r="7"/><circle cx="150" cy="66" r="5"/>
+    <circle cx="420" cy="84" r="6"/><circle cx="452" cy="150" r="5"/>
+    <circle cx="70" cy="180" r="5"/>
+  </g>
+  <!-- full moon -->
+  <circle cx="256" cy="150" r="62" fill="url(#gold)"/>
+  <circle cx="256" cy="150" r="62" fill="none" stroke="#fff3d6" stroke-width="4" opacity="0.7"/>
+  <!-- calendar page -->
+  <g>
+    <rect x="116" y="196" width="280" height="252" rx="26" fill="#fdf8ec"/>
+    <path d="M116 222 a26 26 0 0 1 26-26 h228 a26 26 0 0 1 26 26 v34 H116 z" fill="#8c1d30"/>
+    <circle cx="168" cy="196" r="13" fill="url(#gold)"/>
+    <circle cx="344" cy="196" r="13" fill="url(#gold)"/>
+    <!-- pagoda silhouette -->
+    <g fill="#5c1220">
+      <path d="M256 268 l10 34 h-20 z"/>
+      <path d="M256 292 c26 10 40 34 44 62 l6 34 H206 l6-34 c4-28 18-52 44-62z"/>
+      <rect x="186" y="388" width="140" height="16" rx="6"/>
+      <rect x="166" y="410" width="180" height="16" rx="6"/>
+    </g>
+    <rect x="252" y="252" width="8" height="20" rx="4" fill="url(#gold)"/>
+  </g>
+  <!-- legend dots: festival / holiday / sabbath -->
+  <circle cx="206" cy="472" r="11" fill="#e9b949"/>
+  <circle cx="256" cy="472" r="11" fill="#d64550"/>
+  <circle cx="306" cy="472" r="11" fill="none" stroke="#7fb069" stroke-width="5"/>
+</svg>
