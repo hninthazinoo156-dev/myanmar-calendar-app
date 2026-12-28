@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5c1220">
+<title>မြန်မာ ပြက္ခဒိန် — Myanmar Calendar</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- animated background: crescents, stars, moonlight glow -->
+<div class="bg-scene" aria-hidden="true">
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+  <svg class="crescent crescent-big" viewBox="0 0 100 100"><path d="M72 6a44 44 0 1 0 22 66A52 52 0 0 1 72 6z" fill="#e9b949"/></svg>
+  <svg class="crescent crescent-small" viewBox="0 0 100 100"><path d="M72 6a44 44 0 1 0 22 66A52 52 0 0 1 72 6z" fill="#e9b949"/></svg>
+  <div class="stars" id="stars"></div>
+</div>
+
+<main class="wrap">
+  <!-- ============ ယနေ့ ============ -->
+  <section class="screen active" id="screen-today">
+    <header class="brand">
+      <img class="brand-logo" src="assets/logo.svg" alt="မြန်မာ ပြက္ခဒိန် logo">
+      <div class="brand-text">
+        <div class="brand-my">မြန်မာ ပြက္ခဒိန်</div>
+        <div class="brand-en">MYANMAR CALENDAR</div>
+      </div>
+    </header>
+    <div class="card hero-card">
+      <div class="moon-disc" id="moonDisc" aria-hidden="true"><div class="moon-shadow" id="moonShadow"></div></div>
+      <div class="today-my" id="todayMy"></div>
+      <div class="today-en" id="todayEn"></div>
+      <div class="today-meta" id="todayMeta"></div>
+      <div class="badges" id="todayBadges"></div>
+    </div>
+    <div class="card next-card" id="nextFestival"></div>
+    <div class="card next-card" id="nextSabbath"></div>
+  </section>
+
+  <!-- ============ ပြက္ခဒိန် ============ -->
+  <section class="screen" id="screen-calendar">
+    <h1 class="screen-title">လအလိုက် ပြက္ခဒိန်</h1>
+    <div class="card cal-card">
+      <div class="cal-head">
+        <button class="nav-btn" id="calPrev" aria-label="ယခင်လ">‹</button>
+        <div class="cal-pickers">
+          <select id="calMonth" aria-label="လ ရွေးရန်"></select>
+          <select id="calYear" aria-label="နှစ် ရွေးရန်"></select>
+        </div>
+        <button class="nav-btn" id="calNext" aria-label="နောက်လ">›</button>
+      </div>
+      <div class="cal-my-month" id="calMyMonth"></div>
+      <button class="today-btn" id="calToday">ယနေ့သို့ ပြန်သွားရန်</button>
+      <div class="cal-grid cal-weekdays" id="calWeekdays"></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="legend">
+        <span><i class="dot dot-fest"></i>ပွဲတော်</span>
+        <span><i class="dot dot-hol"></i>ရုံးပိတ်ရက်</span>
+        <span><i class="dot dot-sab"></i>ဥပုသ်နေ့</span>
+      </div>
+      <div class="cal-detail" id="calDetail"></div>
+    </div>
+  </section>
+
+  <!-- ============ ပွဲတော် ============ -->
+  <section class="screen" id="screen-festivals">
+    <h1 class="screen-title">မြန်မာနိုင်ငံ ပွဲတော်များ</h1>
+    <input class="search" id="festSearch" type="search" placeholder="ပွဲတော် ရှာရန်… (ဥပမာ — သင်္ကြန်၊ ကထိန်၊ မနော)">
+    <div class="chips" id="festChips"></div>
+    <div class="scroll-list" id="festList" tabindex="0" role="region" aria-label="ပွဲတော်စာရင်း"></div>
+  </section>
+
+  <!-- ============ ရုံးပိတ်ရက် ============ -->
+  <section class="screen" id="screen-holidays">
+    <h1 class="screen-title">ရုံးပိတ်ရက်များ</h1>
+    <div class="card list-card">
+      <div class="year-head">
+        <button class="nav-btn" id="holPrev" aria-label="ယခင်နှစ်">‹</button>
+        <div class="year-title" id="holTitle"></div>
+        <button class="nav-btn" id="holNext" aria-label="နောက်နှစ်">›</button>
+      </div>
+      <div class="scroll-list inner" id="holList" tabindex="0" role="region" aria-label="ရုံးပိတ်ရက်စာရင်း"></div>
+    </div>
+  </section>
+
+  <!-- ============ ဥပုသ် ============ -->
+  <section class="screen" id="screen-sabbath">
+    <h1 class="screen-title">ဥပုသ်နေ့များ</h1>
+    <div class="card next-card" id="sabNext"></div>
+    <div class="chips" id="sabChips"></div>
+    <div class="card list-card">
+      <div class="year-head">
+        <button class="nav-btn" id="sabPrev" aria-label="ယခင်နှစ်">‹</button>
+        <div class="year-title" id="sabTitle"></div>
+        <button class="nav-btn" id="sabNextYear" aria-label="နောက်နှစ်">›</button>
+      </div>
+      <div class="scroll-list inner" id="sabList" tabindex="0" role="region" aria-label="ဥပုသ်နေ့စာရင်း"></div>
+    </div>
+  </section>
+
+  <!-- ============ တွက်စက် ============ -->
+  <section class="screen" id="screen-converter">
+    <h1 class="screen-title">ရက်ပြောင်း တွက်စက်</h1>
+    <div class="conv-grid">
+      <div class="card conv-card">
+        <label class="conv-label" for="convDate">အင်္ဂလိပ်ရက် ရွေးပါ (မွေးနေ့ စစ်ရန်လည်း ရသည်)</label>
+        <input class="conv-input" id="convDate" type="date">
+        <div class="conv-result" id="convResultMy"></div>
+      </div>
+      <div class="card conv-card">
+        <label class="conv-label">မြန်မာရက် ထည့်ပါ</label>
+        <div class="conv-row">
+          <input class="conv-input conv-year" id="convMyYear" type="text" inputmode="numeric" aria-label="မြန်မာနှစ်">
+          <select class="conv-input" id="convMyMonth" aria-label="မြန်မာလ"></select>
+          <select class="conv-input" id="convMyDay" aria-label="မြန်မာရက်"></select>
+        </div>
+        <div class="conv-result" id="convResultEn"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- glassmorphism tab bar -->
+<nav class="tabbar" id="tabbar" aria-label="အဓိက မီနူး">
+  <span class="tab-indicator" id="tabIndicator"></span>
+  <button class="tab active" data-screen="today"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>ယနေ့</span></button>
+  <button class="tab" data-screen="calendar"><svg viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm0 4v10h14V9zm2-5h2v3H7zm8 0h2v3h-2z" fill="currentColor"/></svg><span>ပြက္ခဒိန်</span></button>
+  <button class="tab" data-screen="festivals"><svg viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zm7 11 .9 3.1L23 17l-3.1.9L19 21l-.9-3.1L15 17l3.1-.9zM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7z" fill="currentColor"/></svg><span>ပွဲတော်</span></button>
+  <button class="tab" data-screen="holidays"><svg viewBox="0 0 24 24"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-15 1 3h-2zm7.1 2.9 2.1 2.1-2.8 1.4zm2.9 7.1-3 1v-2zM19.1 19.1l-2.8-1.4 2.1-2.1zM12 22l-1-3h2zM4.9 19.1l-.7-3.5 2.1 2.1zM2 12l3-1v2zm2.9-7.1 2.8 1.4-2.1 2.1z" fill="currentColor"/></svg><span>ရုံးပိတ်ရက်</span></button>
+  <button class="tab" data-screen="sabbath"><svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 1 0 11 11z" fill="currentColor"/></svg><span>ဥပုသ်</span></button>
+  <button class="tab" data-screen="converter"><svg viewBox="0 0 24 24"><path d="M7 4 3 8l4 4V9h9V7H7zm10 16 4-4-4-4v3H8v2h9z" fill="currentColor"/></svg><span>တွက်စက်</span></button>
+</nav>
+
+<script src="js/app.js"></script>
+</body>
+</html>
