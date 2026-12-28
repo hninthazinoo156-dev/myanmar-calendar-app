@@ -370,8 +370,10 @@ if (typeof document !== 'undefined') {
   tabs.forEach(t => t.addEventListener('click', () => showScreen(t.dataset.screen)));
   window.addEventListener('resize', () => moveIndicator(document.querySelector('.tab.active')));
 
-  function badgesHtml(m) {
+  function isWeekendJd(jd) { const wd = j2w(jd).wd; return wd === 0 || wd === 6; }
+  function badgesHtml(m, jd) {
     const a = astro(m); const out = [];
+    if (jd !== undefined && isWeekendJd(jd)) out.push('အပတ်စဉ် ရုံးပိတ်ရက်');
     if (m.sabbath) out.push('ဥပုသ်နေ့');
     if (a.yatyaza) out.push('ရက်ရာဇာ');
     if (a.pyathada === 1) out.push('ပြဿဒါး');
@@ -397,7 +399,7 @@ if (typeof document !== 'undefined') {
     $('todayMy').textContent = myDateText(m) + ' · ' + WD_MY[w.wd] + 'နေ့';
     $('todayEn').textContent = enDate(jd);
     $('todayMeta').textContent = metaText(m, jd);
-    $('todayBadges').innerHTML = badgesHtml(m);
+    $('todayBadges').innerHTML = badgesHtml(m, jd);
     // moon disc shadow: fraction through the month
     const frac = (m.md - 1) / m.mlen;              // 0 new .. ~0.5 full .. 1 new
     const sh = $('moonShadow');
@@ -434,7 +436,7 @@ if (typeof document !== 'undefined') {
   EN_MONTHS.forEach((n, i) => monthSel.add(new Option(n, i + 1)));
   for (let y = 1000; y <= 2100; y++) yearSel.add(new Option(y, y));
   $('calWeekdays').innerHTML = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-    .map((d, i) => '<div' + (i === 0 ? ' class="sun"' : '') + '>' + d + '</div>').join('');
+    .map((d, i) => '<div' + (i === 0 || i === 6 ? ' class="weekend"' : '') + '>' + d + '</div>').join('');
 
   let festJdCache = {}, holJdCache = {};
   function festJdsInYear(gy) {
@@ -474,7 +476,7 @@ if (typeof document !== 'undefined') {
       if (fests[jd]) dots += '<i class="dot dot-fest"></i>';
       if (hols[jd]) dots += '<i class="dot dot-hol"></i>';
       if (m.sabbath) dots += '<i class="dot dot-sab"></i>';
-      html += '<div class="day' + (w.wd === 0 ? ' sun' : '') + (jd === todayJd() ? ' today' : '') +
+      html += '<div class="day' + (w.wd === 0 || w.wd === 6 ? ' weekend' : '') + (jd === todayJd() ? ' today' : '') +
         (jd === selJd ? ' selected' : '') + '" data-jd="' + jd + '">' +
         '<span class="dnum">' + d + '</span>' +
         '<span class="dmy' + (m.mp === 1 ? ' full' : '') + '">' + label + '</span>' +
@@ -495,7 +497,7 @@ if (typeof document !== 'undefined') {
       '<div class="cd-my">' + esc(myDateText(m)) + ' · ' + WD_MY[w.wd] + 'နေ့</div>' +
       '<div class="cd-en">' + enDate(selJd) + '</div>' +
       '<div class="cd-meta">' + esc(metaText(m, selJd)) + '</div>' +
-      '<div class="badges">' + badgesHtml(m) + '</div>' +
+      '<div class="badges">' + badgesHtml(m, selJd) + '</div>' +
       (items ? '<ul>' + items + '</ul>' : '');
   }
   function calShift(delta) {
@@ -551,10 +553,16 @@ if (typeof document !== 'undefined') {
   let holY = now.getFullYear();
   function renderHolidays() {
     $('holTitle').textContent = holY + ' ရုံးပိတ်ရက်များ';
-    $('holList').innerHTML = holidaysInYear(holY).map(h => {
+    let weekendDays = 0;
+    for (let jd = w2j(holY, 1, 1); jd < w2j(holY + 1, 1, 1); jd++) if (isWeekendJd(jd)) weekendDays++;
+    const summary = '<div class="weekend-summary">' +
+      '<div class="row-name">အပတ်စဉ် ရုံးပိတ်ရက် — စနေ / တနင်္ဂနွေ</div>' +
+      '<div class="row-sub">' + holY + ' ခုနှစ်တွင် စုစုပေါင်း ' + myNum(weekendDays) + ' ရက်</div></div>';
+    $('holList').innerHTML = summary + holidaysInYear(holY).map(h => {
       const w = j2w(h.jd);
       return '<div class="row' + (h.jd === todayJd() ? ' next-row' : '') + '">' +
-        '<div class="row-date"><b>' + w.d + ' ' + EN_MONTHS_S[w.m - 1] + '</b><span>' + EN_WD[w.wd] + '</span></div>' +
+        '<div class="row-date"><b>' + w.d + ' ' + EN_MONTHS_S[w.m - 1] + '</b><span' +
+        (w.wd === 0 || w.wd === 6 ? ' class="weekend-wd"' : '') + '>' + EN_WD[w.wd] + '</span></div>' +
         '<div class="row-body"><div class="row-name">' + esc(h.name) + '</div>' +
         '<div class="row-sub">' + esc(myDateText(j2m(h.jd))) + '</div></div></div>';
     }).join('');
@@ -617,7 +625,7 @@ if (typeof document !== 'undefined') {
     $('convResultMy').innerHTML =
       '<div class="big">' + esc(myDateText(mm)) + ' · ' + WD_MY[w.wd] + 'နေ့</div>' +
       '<div class="sub">' + esc(metaText(mm, jd)) + '</div>' +
-      '<div class="badges" style="justify-content:flex-start;margin-top:6px">' + badgesHtml(mm) + '</div>';
+      '<div class="badges" style="justify-content:flex-start;margin-top:6px">' + badgesHtml(mm, jd) + '</div>';
   }
   convDate.addEventListener('change', renderConvFromEn);
 
@@ -661,7 +669,7 @@ if (typeof document !== 'undefined') {
     $('convResultEn').innerHTML =
       '<div class="big">' + enDate(jd) + '</div>' +
       '<div class="sub">' + esc(myDateText(m)) + ' · ' + WD_MY[w.wd] + 'နေ့ · ' + esc(metaText(m, jd)) + '</div>' +
-      '<div class="badges" style="justify-content:flex-start;margin-top:6px">' + badgesHtml(m) + '</div>';
+      '<div class="badges" style="justify-content:flex-start;margin-top:6px">' + badgesHtml(m, jd) + '</div>';
   }
   myYearIn.addEventListener('input', fillMyMonths);
   myMonthSel.addEventListener('change', fillMyDays);
