@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Myanmar Calendar</string>
+    <string name="title_activity_main">Myanmar Calendar</string>
+    <string name="package_name">com.yinthu.myanmarcalendar</string>
+    <string name="custom_url_scheme">com.yinthu.myanmarcalendar</string>
+</resources>
